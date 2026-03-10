@@ -1,0 +1,371 @@
+/* ==========================================================================
+   1. VARIABEL & DASAR (RESET)
+   ========================================================================== */
+:root {
+    --brand-green: #1B3022; 
+    --brand-teak: #A67C52;
+    --brand-cream: #F9F7F2;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0c0c0c; 
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--brand-cream); 
+    color: #2D3E50; 
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 1px; }
+::-webkit-scrollbar-thumb { background: var(--brand-green); border-radius: 20px; }
+
+/* ==========================================================================
+   2. TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3 { 
+    font-family: 'Playfair Display', serif; 
+}
+
+#home .font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+#home h1 {
+    font-size: clamp(3rem, 12vw, 8rem); 
+    line-height: 1;
+}
+
+.serif.italic {
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   3. NAVIGASI (DESKTOP & MOBILE)
+   ========================================================================== */
+#mainNavbar.scrolled {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+#mainNavbar.scrolled .nav-link { color: #1e293b; }
+#mainNavbar.scrolled .nav-link:hover { color: var(--brand-teak); }
+
+/* Mobile Menu */
+#navMenu {
+    position: fixed;
+    top: 0;
+    left: -100%; 
+    width: 85%;
+    max-width: 400px;
+    height: 100vh;
+    background: white;
+    z-index: 1000; 
+    transition: all 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0); 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    justify-content: center;
+    padding: 0 15%;
+    gap: 1.5rem;
+    box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+}
+
+#navMenu.show-menu {
+    left: 0;
+}
+
+#navMenu .nav-link {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--brand-blue);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    letter-spacing: -1px;
+}
+
+#navMenu .nav-link:hover {
+    color: var(--brand-teak);
+    padding-left: 10px;
+}
+
+/* Overlay */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999; 
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+#overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+#home {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #0c0c0c;
+}
+
+#home img {
+    display: block !important;
+    bottom: -1px !important;
+}
+
+.hero-slide {
+    height: 100% !important;
+    margin-bottom: -1px !important;
+    background-color: #0c0c0c !important;
+}
+
+.hero-slide.active {
+    opacity: 1 !important;
+    z-index: 10 !important;
+}
+
+.hero-slide.active h1 {
+    animation: fadeInUp 1s ease forwards 0.3s;
+    opacity: 0;
+}
+
+/* ==========================================================================
+   5. ABOUT SECTION & STATS CARD
+   ========================================================================== */
+#about img {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    border-radius: 2rem;
+}
+
+#about img:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* Stats Card Mobile (Default) */
+.latsu-stats-card {
+    position: relative !important;
+    margin: 40px auto 0 !important;
+    background-color: var(--brand-green) !important;
+    padding: 20px 15px !important;
+    border-radius: 2.5rem !important;
+    width: 90% !important; 
+    max-width: 450px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    z-index: 50;
+    display: block !important;
+}
+
+.latsu-stats-inner {
+    display: flex !important;
+    flex-direction: row !important; 
+    justify-content: space-evenly !important;
+    align-items: center !important;
+}
+
+.latsu-stat-item {
+    text-align: center !important;
+    flex: 1 !important;
+}
+
+.latsu-stat-number {
+    display: block !important;
+    color: var(--brand-teak) !important;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+}
+
+.latsu-stat-label {
+    display: block !important;
+    color: rgba(255,255,255,0.7) !important;
+    font-size: 9px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    margin-top: 5px;
+}
+
+.latsu-stat-divider {
+    width: 1px !important;
+    height: 35px !important;
+    background-color: rgba(255,255,255,0.1) !important;
+}
+
+/* ==========================================================================
+   6. MENU SECTION
+   ========================================================================== */
+.category-btn.active {
+    background: var(--brand-green) !important; 
+    color: white !important;
+    border-color: var(--brand-green) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#menu-container > div > div {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================================================
+   7. REVIEWS & MARQUEE
+   ========================================================================== */
+.marquee-container { 
+    overflow: hidden; 
+    display: flex; 
+}
+
+.marquee-track { 
+    animation: marquee 40s linear infinite; 
+}
+
+.review-card {
+    min-width: 350px;
+    background: #f9f8f6; 
+    padding: 2.5rem;
+    border-radius: 2.5rem;
+    border: 1px solid #f1f0ee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.user-info { display: flex; align-items: center; gap: 1rem; }
+
+.avatar { 
+    width: 3rem; 
+    height: 3rem; 
+    border-radius: 9999px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    font-weight: bold; 
+}
+
+.review-card p { 
+    color: #4b5563; 
+    font-style: italic; 
+    margin-bottom: 2rem; 
+    line-height: 1.6; 
+}
+
+.review-card h4 { font-weight: bold; color: #0f172a; }
+
+.review-card p.text-xs { 
+    font-size: 0.75rem; 
+    color: #9ca3af; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+}
+
+/* ==========================================================================
+   8. ANIMATIONS & REVEAL
+   ========================================================================== */
+.reveal { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: all 0.8s ease; 
+}
+
+.reveal.active { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee { 
+    0% { transform: translateX(0); } 
+    100% { transform: translateX(-100%); } 
+}
+
+@keyframes slowZoom { 
+    0% { transform: scale(1); } 
+    100% { transform: scale(1.1); } 
+}
+
+.animate-slowZoom { 
+    animation: slowZoom 20s infinite alternate ease-in-out; 
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES
+   ========================================================================== */
+
+/* Mobile Only (max-width: 767px) */
+@media (max-width: 767px) {
+    #home {
+        min-height: 100vh; /* JANGAN gunakan auto, tetap gunakan 100vh agar full screen */
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    
+    section {
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+    }
+}
+
+/* Tablet Up (min-width: 768px) */
+@media (min-width: 768px) { 
+    .review-card { min-width: 450px; } 
+}
+
+/* Desktop Up (min-width: 1024px) */
+@media (min-width: 1024px) {
+    .latsu-stats-card {
+        position: absolute !important; 
+        right: -50px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 150px !important; 
+        max-width: 150px !important;
+        padding: 50px 10px !important;
+        margin: 0 !important;
+        border-radius: 100px !important; 
+    }
+
+    .latsu-stats-inner {
+        flex-direction: column !important; 
+        gap: 40px !important;
+    }
+
+    .latsu-stat-divider {
+        width: 60% !important;
+        height: 1px !important;
+    }
+
+    .latsu-stat-number { 
+        font-size: 2.5rem !important; 
+    }
+    
+    .latsu-stat-label { 
+        font-size: 11px !important;
+        white-space: normal !important; 
+    }
+}

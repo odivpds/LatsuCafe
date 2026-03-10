@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latsu Canggu | Coffee & Coworking</title>
+    
+    <!-- Framework & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#1B3022',  
+                        'brand-coral': '#A67C52', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-800">
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6281911451303" class="fixed bottom-6 right-6 z-[1001] bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-[998] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <nav id="mainNavbar" class="fixed w-full z-[1000] transition-all duration-500 py-6 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" id="navLogo" class="flex items-center text-xl md:text-2xl font-black tracking-tighter text-white relative z-10 transition-colors duration-300">
+            <img src="assets/latsu.jpg" alt="Latsu Logo" class="h-8 w-8 mr-2 rounded-full">
+            LATSU<span class="text-brand-coral">CANGGU</span>
+        </a>
+        <div class="hidden md:flex gap-8 items-center text-sm font-bold uppercase tracking-widest">
+            <a href="#home" class="nav-link text-white hover:text-brand-coral transition-colors">Home</a>
+            <a href="#about" class="nav-link text-white hover:text-brand-coral transition-colors">Story</a>
+            <a href="#menu-section" class="nav-link text-white hover:text-brand-coral transition-colors">Menu</a>
+            <a href="#location" class="nav-link text-white hover:text-brand-coral transition-colors">Visit</a>
+        </div>
+        <button id="menuToggle" class="text-white text-2xl md:hidden"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div id="navMenu" class="md:hidden">
+        <div class="absolute top-10 left-[15%]">
+            <span class="text-xs font-black tracking-[0.3em] text-brand-teak uppercase">Latsu Canggu</span>
+        </div>
+
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">Story</a>
+        <a href="#menu-section" class="nav-link">Menu</a>
+        <a href="#location" class="nav-link">Visit</a>
+
+        <div class="absolute bottom-10 left-[15%] flex gap-4 text-brand-blue/40 text-sm">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <div id="overlay" class="md:hidden"></div>
+
+    <section id="home" class="relative min-h-screen flex items-center bg-[#0C0C0C] overflow-hidden">
+        <div class="hero-slide active absolute inset-0 bg-[#0C0C0C] transition-all duration-1000 z-0">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1600&q=80" 
+                    class="w-full h-full object-cover object-right md:object-center opacity-60 brightness-50" alt="Luxury Coffee">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,transparent_0%,rgba(12,12,12,1)_70%)]"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0C0C0C] via-[#0C0C0C]/80 to-transparent"></div>
+            </div>
+            <div class="container mx-auto px-6 md:px-20 relative z-20 flex items-center min-h-screen">
+                <div class="max-w-4xl">
+                    <span class="text-brand-coral font-bold tracking-[0.4em] uppercase text-[10px] md:text-xs mb-6 block italic">Quench your soul</span>
+                    <h1 class="text-white font-serif text-6xl md:text-9xl leading-[1.1] mb-8">Luxury <br> <span class="italic font-light">in Every Sip</span></h1>
+                    <p class="text-white/50 text-sm md:text-lg max-w-md mb-10 leading-relaxed font-light">Perpaduan sempurna antara biji kopi pilihan dan suasana hening di jantung Canggu.</p>
+                    <a href="#menu-section" class="inline-block bg-brand-coral text-white px-12 py-4 rounded-full font-bold tracking-widest text-[10px] uppercase hover:bg-white hover:text-brand-blue transition-all">Pesan Sekarang</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-slide active absolute inset-0 bg-[#0C0C0C] transition-all duration-1000 opacity-0 z-0">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&q=80" 
+                    class="w-full h-full object-cover object-center opacity-40 brightness-50" alt="Coworking Sanctuary">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,transparent_0%,rgba(12,12,12,1)_70%)]"></div>
+                <div class="absolute inset-0 bg-gradient-to-l from-[#0C0C0C] via-[#0C0C0C]/80 to-transparent"></div>
+            </div>
+            <div class="container mx-auto px-6 md:px-20 relative z-20 flex items-center min-h-screen">
+                <div class="max-w-4xl ml-auto text-right">
+                    <span class="text-brand-coral font-bold tracking-[0.4em] uppercase text-[10px] md:text-xs mb-6 block italic">Productive Sanctuary</span>
+                    <h1 class="text-white font-serif text-6xl md:text-9xl leading-[1.1] mb-8">Focus <br> <span class="italic font-light">& Flow</span></h1>
+                    <p class="text-white/50 text-sm md:text-lg max-w-md ml-auto mb-10 leading-relaxed font-light">Ruang kerja tenang ber-AC dengan koneksi internet cepat untuk mendukung kreativitas Anda.</p>
+                    <a href="#location" class="inline-block border border-white/30 text-white px-12 py-4 rounded-full font-bold tracking-widest text-[10px] uppercase hover:bg-white hover:text-brand-blue transition-all">Lihat Lokasi</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-3 z-30">
+            <button onclick="goToSlide(0)" class="dot w-2.5 h-2.5 rounded-full bg-brand-coral transition-all"></button>
+            <button onclick="goToSlide(1)" class="dot w-2.5 h-2.5 rounded-full bg-white/20 transition-all"></button>
+        </div>
+    </section>
+
+    <section id="about" class="relative py-24 px-6 bg-[#F9F7F2] m-0">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                
+                <div class="w-full lg:w-5/12 reveal">
+                    <span class="text-brand-coral font-bold tracking-[0.4em] uppercase text-xs mb-4 block">Productive Sanctuary</span>
+                    <h2 class="text-brand-blue font-black text-4xl md:text-6xl mb-8 leading-[1.1] tracking-tighter">
+                        Hening di Tengah <br> <span class="italic font-light">Shortcut.</span>
+                    </h2>
+                    <div class="space-y-6 text-slate-600 leading-relaxed text-lg">
+                        <p>
+                            Terletak tepat di jantung jalur ikonik Shortcut Canggu, Latsu hadir sebagai oasis bagi mereka yang mencari fokus di tengah hiruk-pikuk Bali. 
+                        </p>
+                        <p class="text-base">
+                            Kami mengerti kebutuhan para <span class="text-brand-blue font-bold">Digital Nomad</span>. Itulah mengapa kami menyediakan ruang kerja ber-AC yang tenang di lantai atas, dipadukan dengan kopi pilihan yang dirancang untuk menjaga produktivitas Anda tetap maksimal.
+                        </p>
+                    </div>
+
+                    <a href="#location" class="inline-flex items-center gap-3 mt-10 font-bold text-brand-blue border-b-2 border-brand-coral pb-1 hover:gap-5 transition-all">
+                        Lihat Lokasi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="w-full lg:w-7/12 relative mt-12 lg:mt-0">
+                    <div class="relative grid grid-cols-12 gap-0 md:gap-4">
+                        
+                        <div class="col-span-10 col-start-2 lg:col-span-8 lg:col-start-1 reveal" style="transition-delay: 0.2s;">
+                            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" 
+                                class="rounded-[2rem] shadow-2xl w-full h-[350px] md:h-[500px] object-cover" alt="Interior Latsu">
+                        </div>
+
+                        <div class="col-span-8 col-start-5 lg:col-span-6 lg:col-start-7 -mt-24 lg:-mt-32 z-10 reveal" style="transition-delay: 0.4s;">
+                            <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=500&q=80" 
+                                class="rounded-[2rem] shadow-2xl border-[8px] md:border-[12px] border-[#F9F7F2] w-full h-[220px] md:h-[350px] object-cover" alt="Coffee Latsu">
+                        </div>
+                        <div class="latsu-stats-card col-span-12 reveal">
+                            <div class="latsu-stats-inner">
+                                <div class="latsu-stat-item">
+                                    <span class="latsu-stat-number"><span class="counter" data-target="100">0</span>+</span>
+                                    <span class="latsu-stat-label">Daily Visitors</span>
+                                </div>
+                                <div class="latsu-stat-divider"></div>
+                                <div class="latsu-stat-item">
+                                    <span class="latsu-stat-number"><span class="counter" data-target="4.9">0</span></span>
+                                    <span class="latsu-stat-label">Google Rating</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-brand-coral/10 rounded-full blur-3xl -z-10"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Integrasi JS) -->
+    <section id="menu-section" class="py-24 px-6 md:px-12 bg-white rounded-[3rem] shadow-inner reveal">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-black text-slate-900 mb-4">THE MENU</h2>
+            <p class="text-slate-400 uppercase tracking-widest font-bold text-sm">Crafted with passion, priced for everyone</p>
+        </div>
+        <div class="flex md:hidden justify-center gap-2 mb-12 p-1 bg-stone-100 rounded-full w-max mx-auto border border-stone-200">
+            <button onclick="filterMenu('coffee')" data-category="coffee" class="category-btn active px-6 py-2 rounded-full font-bold transition-all text-sm">COFFEE</button>
+            <button onclick="filterMenu('non-coffee')" data-category="non-coffee" class="category-btn px-6 py-2 rounded-full font-bold transition-all text-sm text-slate-500">NON-COFFEE</button>
+            <button onclick="filterMenu('Food')" data-category="Food" class="category-btn px-6 py-2 rounded-full font-bold transition-all text-sm text-slate-500">FOOD</button>
+        </div>
+        <div id="menu-container" class="max-w-7xl mx-auto">
+            <!-- JS Injection -->
+        </div>
+    </section>
+
+    <!-- Google Maps & Location Section -->
+    <section id="location" class="py-24 px-6 md:px-12 bg-stone-50">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row bg-white rounded-[3rem] overflow-hidden shadow-2xl">
+                <!-- Info Box -->
+                <div class="md:w-1/3 p-12 bg-brand-blue text-white flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl font-black mb-6">Kunjungi Kami</h2>
+                        <p class="opacity-80 mb-8 italic">"Sambil menunggu macet di shortcut, mampirlah sejenak untuk segelas Lesstresso."</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-map-marker-alt mt-1 text-brand-coral"></i>
+                                <div>
+                                    <p class="font-bold">Alamat</p>
+                                    <p class="text-sm opacity-80">Jl. Anggrek, Shortcut Canggu, Kec. Kuta Utara, Bali 80361</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-phone-alt mt-1 text-brand-coral"></i>
+                                <div>
+                                    <p class="font-bold">WhatsApp</p>
+                                    <p class="text-sm opacity-80">0819-1145-1303</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://maps.app.goo.gl/..." target="_blank" class="mt-12 bg-white text-brand-blue py-4 rounded-2xl font-black text-center hover:bg-brand-coral hover:text-white transition-all">
+                        BUKA DI GOOGLE MAPS
+                    </a>
+                </div>
+                
+                <!-- Google Maps Iframe -->
+                <div class="md:w-2/3 h-[500px] md:h-auto min-h-[400px]">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.3323491410976!2d115.13289057587425!3d-8.660143891387664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd239564619b787%3A0xc66513794109852c!2sLatsu%20Canggu!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white overflow-hidden border-t border-stone-100">
+        <div class="container mx-auto px-6 mb-16 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-brand-blue mb-4 tracking-tighter">What They Say</h2>
+            <div class="flex justify-center items-center gap-2 text-yellow-500 mb-3">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span class="text-slate-900 font-bold ml-2">4.9 Google Rating</span>
+            </div>
+        </div>
+
+        <div class="marquee-container relative">
+            <!-- Efek Fade Samping -->
+            <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+            <!-- Marquee Track -->
+            <div class="marquee-track flex gap-8 py-4">
+                
+                <!-- ================= SET 1 (5 KARTU ASLI) ================= -->
+                <div class="review-card">
+                    <p>"I stopped by after hearing great things about their coffee creations. Great natural light, comfortable seating, and outlets for working."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-brand-coral">J</div>
+                        <div><h4>Jennifer</h4><p>Local Guide • 293 Reviews</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"We got a dirty caramel seasalt and almond croissant. It was all very good especially the almond croissant (well-filled)!"</p>
+                    <div class="user-info">
+                        <div class="avatar bg-blue-500">R</div>
+                        <div><h4>Rita SPAB</h4><p>Bali Visitor • 5 Reviews</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Great upstairs place to work on laptop. Friendly staff. The atmosphere is perfect for getting things done in Canggu."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-slate-800">S</div>
+                        <div><h4>S D</h4><p>Local Guide • Nomad</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Very welcoming staff, great coffee, and a unique and tasty menu. One of the best hidden gems in the shortcut."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-green-600">A</div>
+                        <div><h4>Alex M.</h4><p>Canggu Regular</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Very good prices, good menu and food and great coworking space upstairs with cold AC. Perfect for focus!"</p>
+                    <div class="user-info">
+                        <div class="avatar bg-orange-500">L</div>
+                        <div><h4>Liam Wilson</h4><p>Digital Nomad</p></div>
+                    </div>
+                </div>
+
+                <!-- ================= SET 2 (CLONE PERSIS 100%) ================= -->
+                <!-- Copy-paste ke-5 kartu di atas ke sini tanpa mengubah teks sedikitpun -->
+                <div class="review-card">
+                    <p>"I stopped by after hearing great things about their coffee creations. Great natural light, comfortable seating, and outlets for working."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-brand-coral">J</div>
+                        <div><h4>Jennifer</h4><p>Local Guide • 293 Reviews</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"We got a dirty caramel seasalt and almond croissant. It was all very good especially the almond croissant (well-filled)!"</p>
+                    <div class="user-info">
+                        <div class="avatar bg-blue-500">R</div>
+                        <div><h4>Rita SPAB</h4><p>Bali Visitor • 5 Reviews</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Great upstairs place to work on laptop. Friendly staff. The atmosphere is perfect for getting things done in Canggu."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-slate-800">S</div>
+                        <div><h4>S D</h4><p>Local Guide • Nomad</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Very welcoming staff, great coffee, and a unique and tasty menu. One of the best hidden gems in the shortcut."</p>
+                    <div class="user-info">
+                        <div class="avatar bg-green-600">A</div>
+                        <div><h4>Alex M.</h4><p>Canggu Regular</p></div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p>"Very good prices, good menu and food and great coworking space upstairs with cold AC. Perfect for focus!"</p>
+                    <div class="user-info">
+                        <div class="avatar bg-orange-500">L</div>
+                        <div><h4>Liam Wilson</h4><p>Digital Nomad</p></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-20 px-6">
+        <div class="container mx-auto grid md:grid-cols-3 gap-12">
+            <div>
+                <h3 class="text-2xl font-black mb-6">LATSU CANGGU</h3>
+                <p class="text-slate-400">Jl. Anggrek, Shortcut Canggu, <br>Kuta Utara, Badung, Bali</p>
+                <div class="flex gap-4 mt-6 text-2xl">
+                    <i class="fab fa-instagram cursor-pointer hover:text-brand-coral"></i>
+                    <i class="fab fa-whatsapp cursor-pointer hover:text-brand-coral"></i>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest">Opening Hours</h4>
+                <p class="text-slate-400">Monday - Sunday</p>
+                <p class="text-xl font-bold text-brand-coral">08.00 AM - 10.00 PM</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest">Google Rating</h4>
+                <div class="flex items-center gap-4">
+                    <span class="text-5xl font-black">4.9</span>
+                    <div>
+                        <div class="text-yellow-400 flex gap-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-xs text-slate-400">Based on 105 reviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-20 pt-8 border-t border-slate-800 text-slate-500 text-sm">
+            &copy; 2024 Latsu Canggu. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
