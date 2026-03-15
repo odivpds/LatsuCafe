@@ -371,7 +371,6 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('show-menu');
             overlay.classList.remove('active');
-            // Reset icon hamburger jika perlu
             if (toggleIcon) toggleIcon.classList.replace('fa-times', 'fa-bars');
         });
     });
